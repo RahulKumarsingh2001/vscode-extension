@@ -1,0 +1,118 @@
+{
+  "name": "billoo",
+  "displayName": "Billoo",
+  "description": "A lightweight, local break reminder for VS Code.",
+  "version": "0.2.4",
+  "publisher": "billoo",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "panel": [
+        { "id": "billooPanel", "title": "Billoo", "icon": "media/billoo/billoo-icon.svg" }
+      ]
+    },
+    "views": {
+      "billooPanel": [
+        { "id": "billoo.companionView", "name": "Billoo", "type": "webview" }
+      ]
+    },
+    "commands": [
+      {
+        "command": "billoo.startBreak",
+        "title": "Billoo: Start Break"
+      },
+      {
+        "command": "billoo.stopBreak",
+        "title": "Billoo: Stop Break"
+      },
+      {
+        "command": "billoo.show",
+        "title": "Billoo: Show Billoo"
+      },
+    {
+      "command": "billoo.resetTimer",
+      "title": "Billoo: Reset Timer"
+    },
+      {
+        "command": "billoo.showDailyStats",
+        "title": "Billoo: Show Today's Stats"
+      },
+      {
+        "command": "billoo.dismiss",
+        "title": "Billoo: Dismiss"
+      }
+    ],
+    "configuration": {
+      "title": "Billoo",
+      "properties": {
+        "billoo.reminderInterval": {
+          "type": "number",
+          "default": 0.5,
+          "minimum": 0.5,
+          "description": "Minutes of active VS Code time before Billoo reminds you to take a break."
+        },
+        "billoo.breakDuration": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Length of a Billoo break in minutes."
+        },
+        "billoo.enableNotifications": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a native VS Code reminder notification when a work interval ends."
+        },
+        "billoo.displayDuration": {
+          "type": "number",
+          "default": 18,
+          "minimum": 5,
+          "description": "Seconds Billoo stays open before it closes automatically."
+        },
+        "billoo.personality": {
+          "type": "string",
+          "default": "friendly",
+          "enum": ["friendly", "motivating", "calm"],
+          "description": "Billoo's reminder voice."
+        },
+        "billoo.reminderType": {
+          "type": "string",
+          "default": "general",
+          "enum": ["general", "stretch", "hydration", "eyes"],
+          "description": "The type of wellbeing reminder Billoo shows."
+        },
+        "billoo.customMessages": {
+          "type": "array",
+          "default": [],
+          "items": { "type": "string" },
+          "description": "Optional custom Billoo messages. When present, these are included in the reminder rotation."
+        },
+        "billoo.enableSounds": {
+          "type": "boolean",
+          "default": false,
+          "description": "Play a subtle local chime when Billoo appears."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "npm run compile && node --test out/test",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.30",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^3.9.2",
+    "typescript": "^5.4.5"
+  }
+}
